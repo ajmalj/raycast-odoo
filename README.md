@@ -1,6 +1,12 @@
 # Odoo Explorer for Raycast
 
-Search and open records from your Odoo instances directly from Raycast. Read-only.
+Explore your Odoo workspace directly from Raycast. Instantly search sales orders, invoices, contacts, products, purchase orders, CRM leads, project tasks, helpdesk tickets, and application menus.
+
+Switch between multiple Odoo instances, view record details, and open records in your browser — all through a fast, keyboard-first experience.
+
+Designed for Odoo users, developers, consultants, and administrators who want quicker access to their business data.
+
+Read-only: the extension never creates, modifies or deletes Odoo data.
 
 ## Features
 

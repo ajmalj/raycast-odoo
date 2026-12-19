@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "odoo-explorer",
   "title": "Odoo Explorer",
-  "description": "Search sale orders, invoices, contacts, products, purchase orders and menus in your Odoo instance and open them in the browser.",
+  "description": "Explore your Odoo workspace: search sale orders, invoices, contacts, products, purchase orders, CRM leads, project tasks, helpdesk tickets and menus.",
   "icon": "odoo-icon.png",
   "author": "4ajmal",
   "license": "MIT",
