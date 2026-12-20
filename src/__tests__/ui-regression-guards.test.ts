@@ -99,3 +99,61 @@ describe("Store UI/UX guards", () => {
     }
   });
 });
+
+describe("PR review regression guards", () => {
+  it("does not clear search results when only trailing whitespace changes", () => {
+    const source = readComponent("SearchOdoo.tsx");
+    const handler = source.match(/const handleSearchTextChange =[\s\S]*?\n {2}};/)?.[0] ?? "";
+    expect(handler).toContain("setSearchText(value)");
+    expect(handler).not.toContain("setResultsByModel");
+    expect(handler).not.toContain("setResultsLoading");
+  });
+
+  it("shows menu results and search errors together", () => {
+    const source = readComponent("SearchOdoo.tsx");
+    expect(source).not.toContain("!hasError && isQueryLongEnough && menuMatches");
+    expect(source).toContain("menuErrorMessage");
+    expect(source).toContain('title="Issues"');
+    expect(source).toContain("menusState.revalidate()");
+  });
+
+  it("keeps the source profile with an open record detail", () => {
+    const item = readComponent("RecordListItem.tsx");
+    expect(item).toContain("profile={profile}");
+    expect(item).toContain("client={client}");
+    expect(item).toContain("onProfilesChanged={reload}");
+    const detail = readComponent("RecordDetail.tsx");
+    expect(detail).not.toContain("ConnectionGuard");
+    expect(detail).toContain("onProfilesChanged");
+  });
+
+  it("does not override the root navigation title on first-run profile setup", () => {
+    expect(readComponent("ConnectionGuard.tsx")).not.toContain("navigationTitle=");
+    const form = readComponent("ProfileForm.tsx");
+    expect(form).toContain("navigationTitle ??");
+    expect(form).not.toContain("navigationTitle={profile ? `Edit");
+  });
+
+  it("uses Raycast data hooks and generated preference types", () => {
+    const guard = readComponent("ConnectionGuard.tsx");
+    expect(guard).toContain("usePromise");
+    expect(guard).not.toContain("useEffect");
+    expect(guard).not.toContain("useState");
+    const types = readFileSync(resolve(process.cwd(), "src/lib/types.ts"), "utf8");
+    expect(types).not.toContain("interface Preferences");
+    const prefs = readFileSync(resolve(process.cwd(), "src/lib/raycast-preferences.ts"), "utf8");
+    expect(prefs).toContain("getPreferenceValues<Preferences>()");
+  });
+
+  it("uses US spelling for filter labels and keeps the README user-facing", () => {
+    for (const file of ["sale-order.ts", "purchase-order.ts", "project-task.ts"]) {
+      const source = readFileSync(resolve(process.cwd(), "src/models", file), "utf8");
+      expect(source).not.toContain('title: "Cancelled"');
+    }
+    const readme = readFileSync(resolve(process.cwd(), "README.md"), "utf8");
+    expect(readme).not.toContain("Cancelled");
+    expect(readme).not.toContain("## Development");
+    const changelog = readFileSync(resolve(process.cwd(), "CHANGELOG.md"), "utf8");
+    expect(changelog).not.toContain("via their direct commands");
+  });
+});
