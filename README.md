@@ -52,7 +52,13 @@ Each command can have its own alias and hotkey in Raycast Root Search. Suggested
 - `inv` → Search Invoices
 - `po` → Search Purchase Orders
 
-![Odoo commands in Raycast Root Search](metadata/Odoo%20Extension%20Root.png)
+![Odoo Explorer commands in Raycast Root Search](media/Odoo%20Explorer%20Root.png)
+
+### Configuration
+
+Open **Odoo Explorer Configuration** to manage Odoo connections, model settings and extension preferences.
+
+![Odoo Explorer Configuration](metadata/Explorer%20Configuration.png)
 
 ## Setup
 
@@ -81,9 +87,9 @@ HTTPS is required for remote Odoo instances. Plain HTTP is only allowed for loop
 | Project Tasks (`project.task`) | Model Settings | All, Open, In Progress, Done, Cancelled |
 | Helpdesk Tickets (`helpdesk.ticket`) | Model Settings | All, Open, Closed |
 
-![Search Products](metadata/Search%20Products.png)
-
 ![Search Contacts](metadata/Search%20Contacts.png)
+
+![Search Products](metadata/Search%20Products.png)
 
 Filters, fields and search fields are validated against Odoo `fields_get` metadata, so unsupported filters are hidden automatically. If the user can access multiple companies, company-scoped rows show the record's company name.
 
@@ -92,6 +98,8 @@ Filters, fields and search fields are validated against Odoo `fields_get` metada
 - **Odoo API Mode** — Auto (default), JSON-2 (Odoo 19+) or Legacy JSON-RPC.
 - **Maximum Results** — 25, 50 (default) or 100 records per search.
 - **Allow HTTP for localhost (development only)** — disabled by default; permits plain HTTP only for loopback addresses.
+
+![Odoo Explorer preferences and commands](media/Extension%20Configuration.png)
 
 ## Permissions
 
