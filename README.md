@@ -8,7 +8,7 @@ Designed for Odoo users, developers, consultants, and administrators who want qu
 
 Read-only: the extension never creates, modifies or deletes Odoo data.
 
-![Search Odoo](metadata/Search%20Odoo.png)
+![Search Odoo](media/Search%20Odoo.png)
 
 ## Features
 
@@ -23,9 +23,9 @@ Read-only: the extension never creates, modifies or deletes Odoo data.
 
 ### Menu search and Quicklinks
 
-![Search Menus](metadata/Search%20Menus.png)
+![Search Menus](media/Search%20Menus.png)
 
-![Save as Quicklink](metadata/Save%20as%20Quicklink.png)
+![Save as Quicklink](media/Save%20as%20Quicklink.png)
 
 ## Commands
 
@@ -58,7 +58,7 @@ Each command can have its own alias and hotkey in Raycast Root Search. Suggested
 
 Open **Odoo Explorer Configuration** to manage Odoo connections, model settings and extension preferences.
 
-![Odoo Explorer Configuration](metadata/Explorer%20Configuration.png)
+![Odoo Explorer Configuration](media/Explorer%20Configuration.png)
 
 ## Setup
 
@@ -87,9 +87,9 @@ HTTPS is required for remote Odoo instances. Plain HTTP is only allowed for loop
 | Project Tasks (`project.task`) | Model Settings | All, Open, In Progress, Done, Cancelled |
 | Helpdesk Tickets (`helpdesk.ticket`) | Model Settings | All, Open, Closed |
 
-![Search Contacts](metadata/Search%20Contacts.png)
+![Search Contacts](media/Search%20Contacts.png)
 
-![Search Products](metadata/Search%20Products.png)
+![Search Products](media/Search%20Products.png)
 
 Filters, fields and search fields are validated against Odoo `fields_get` metadata, so unsupported filters are hidden automatically. If the user can access multiple companies, company-scoped rows show the record's company name.
 
