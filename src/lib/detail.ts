@@ -56,9 +56,20 @@ export function buildDetailMarkdown(
   relationRows: DetailRelationRow[] = [],
 ): { title: string; markdown: string } {
   const title = recordTitle(record, config, meta);
+  const rawTitle = formatFieldValue(record[config.titleField], meta[config.titleField]);
+  const displayTitle = typeof record.display_name === "string" ? record.display_name : "";
+  const titleSourceField =
+    rawTitle && rawTitle !== "/"
+      ? config.titleField
+      : displayTitle && displayTitle !== "/"
+        ? "display_name"
+        : undefined;
 
   const rows: string[] = [];
   for (const field of fields) {
+    if (field === titleSourceField) {
+      continue;
+    }
     const fieldMeta = meta[field];
     const rawValue = record[field];
     const value =

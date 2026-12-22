@@ -7,7 +7,7 @@ export const CONTACT_CONFIG: ModelConfig = {
   icon: "👤",
   titleField: "name",
   subtitleFields: ["email", "phone"],
-  searchFields: ["name", "email", "phone", "vat", "ref", "parent_id"],
+  searchFields: ["name", "email", "phone", "vat", "ref", "parent_id", "country_id"],
   listFields: ["name", "email", "phone", "city", "parent_id", "display_name"],
   orderBy: "name asc, id asc",
   filters: [
