@@ -31,15 +31,15 @@ Read-only: the extension never creates, modifies or deletes Odoo data.
 
 ## Commands
 
-| Command | Purpose |
-| --- | --- |
-| Search Odoo | Search all enabled models and Odoo menus; empty query shows shortcuts for Sale Orders, Invoices, Contacts, Products and Purchase Orders. |
-| Search Contacts | Search `res.partner`. |
-| Search Products | Search `product.product`. |
-| Search Sale Orders | Search `sale.order`. |
-| Search Invoices | Search `account.move`. |
-| Search Purchase Orders | Search `purchase.order`. |
-| Odoo Explorer Configuration | Manage Profiles, Model Settings and Extension Preferences. |
+| Command                     | Purpose                                                                                       |
+| --------------------------- | --------------------------------------------------------------------------------------------- |
+| Search Odoo                 | Search all enabled models and Odoo menus; empty query shows shortcuts for all enabled models. |
+| Search Contacts             | Search `res.partner`.                                                                         |
+| Search Products             | Search `product.product`.                                                                     |
+| Search Sale Orders          | Search `sale.order`.                                                                          |
+| Search Invoices             | Search `account.move`.                                                                        |
+| Search Purchase Orders      | Search `purchase.order`.                                                                      |
+| Odoo Explorer Configuration | Manage Profiles, Model Settings and Extension Preferences.                                    |
 
 CRM Leads, Project Tasks and Helpdesk Tickets are available through **Search Odoo** when enabled in **Model Settings**.
 
@@ -78,16 +78,16 @@ HTTPS is required for remote Odoo instances. Plain HTTP is only allowed for loop
 
 ## Supported models
 
-| Model | Command | Filters |
-| --- | --- | --- |
-| Sale Orders (`sale.order`) | Search Sale Orders | All, Quotations, Confirmed, To Invoice, Canceled, Done (where supported) |
-| Invoices (`account.move`) | Search Invoices | All, Customer Invoices, Customer Credit Notes, Vendor Bills, Vendor Refunds |
-| Contacts (`res.partner`) | Search Contacts | All, Companies, Contacts, Customers, Vendors (where supported) |
-| Products (`product.product`) | Search Products | All, Goods, Services |
-| Purchase Orders (`purchase.order`) | Search Purchase Orders | All, RFQs, To Approve, Purchase Orders, Canceled, Done (where supported) |
-| CRM Leads (`crm.lead`) | Model Settings | All, Leads, Opportunities, Won, Lost |
-| Project Tasks (`project.task`) | Model Settings | All, Open, In Progress, Done, Canceled |
-| Helpdesk Tickets (`helpdesk.ticket`) | Model Settings | All, Open, Closed |
+| Model                                | Command                | Filters                                                                     |
+| ------------------------------------ | ---------------------- | --------------------------------------------------------------------------- |
+| Sale Orders (`sale.order`)           | Search Sale Orders     | All, Quotations, Confirmed, To Invoice, Canceled, Done (where supported)    |
+| Invoices (`account.move`)            | Search Invoices        | All, Customer Invoices, Customer Credit Notes, Vendor Bills, Vendor Refunds |
+| Contacts (`res.partner`)             | Search Contacts        | All, Companies, Contacts, Customers, Vendors (where supported)              |
+| Products (`product.product`)         | Search Products        | All, Goods, Services                                                        |
+| Purchase Orders (`purchase.order`)   | Search Purchase Orders | All, RFQs, To Approve, Purchase Orders, Canceled, Done (where supported)    |
+| CRM Leads (`crm.lead`)               | Model Settings         | All, Leads, Opportunities, Won, Lost                                        |
+| Project Tasks (`project.task`)       | Model Settings         | All, Open, In Progress, Done, Canceled                                      |
+| Helpdesk Tickets (`helpdesk.ticket`) | Model Settings         | All, Open, Closed                                                           |
 
 ![Search Contacts](media/Search%20Contacts.png)
 
@@ -112,13 +112,13 @@ Filters, fields and search fields are validated against Odoo `fields_get` metada
 
 ## Compatibility
 
-| Environment | Transport | Notes |
-| --- | --- | --- |
-| Odoo 19+ | JSON-2 (`/json/2`) preferred; legacy JSON-RPC fallback | Full search, details, filters and menu search |
-| Odoo 14–18 | Legacy JSON-RPC (`/jsonrpc`) | Same features; fields and filters validated via `fields_get` |
-| Odoo 14 | Legacy JSON-RPC | Menu search unavailable; record search works |
-| Odoo Online | JSON-2 / legacy as available | External API access requires a Custom plan |
-| Platforms | macOS, Windows | Windows requires Raycast 2.x |
+| Environment | Transport                                              | Notes                                                        |
+| ----------- | ------------------------------------------------------ | ------------------------------------------------------------ |
+| Odoo 19+    | JSON-2 (`/json/2`) preferred; legacy JSON-RPC fallback | Full search, details, filters and menu search                |
+| Odoo 14–18  | Legacy JSON-RPC (`/jsonrpc`)                           | Same features; fields and filters validated via `fields_get` |
+| Odoo 14     | Legacy JSON-RPC                                        | Menu search unavailable; record search works                 |
+| Odoo Online | JSON-2 / legacy as available                           | External API access requires a Custom plan                   |
+| Platforms   | macOS, Windows                                         | Windows requires Raycast 2.x                                 |
 
 - Pasted Odoo browser URLs (`/odoo/...` and `/web#...`) are normalized to the deployment base URL; URLs with embedded credentials are rejected.
 
