@@ -79,6 +79,8 @@ export interface ModelConfig {
   titleFallback?: string;
   subtitleFields?: string[];
   searchFields: string[];
+  /** Additional dotted relation paths used only for searching (e.g. "product_template_attribute_value_ids.name"). */
+  relationSearchFields?: string[];
   listFields: string[];
   orderBy: string;
   filters: FilterConfig[];

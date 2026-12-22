@@ -8,6 +8,7 @@ export const PRODUCT_CONFIG: ModelConfig = {
   titleField: "display_name",
   subtitleFields: [],
   searchFields: ["name", "default_code", "barcode"],
+  relationSearchFields: ["product_template_attribute_value_ids.name"],
   listFields: ["name", "default_code", "type", "display_name"],
   orderBy: "name asc, id asc",
   filters: [
@@ -28,5 +29,5 @@ export const PRODUCT_CONFIG: ModelConfig = {
   optionalFields: ["qty_available", "virtual_available", "product_template_attribute_value_ids"],
   companyField: "company_id",
   notInstalledHint: "Is the Inventory or Sales app installed and accessible to this user?",
-  searchPlaceholder: "Search by product name, internal reference or barcode...",
+  searchPlaceholder: "Search by product name, reference, barcode or attribute...",
 };
