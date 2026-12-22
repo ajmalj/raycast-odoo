@@ -62,6 +62,14 @@ export interface FilterConfig {
   domain: Domain;
 }
 
+export interface DetailRelationConfig {
+  field: string;
+  model: string;
+  fields?: string[];
+  labelField?: string;
+  valueField?: string;
+}
+
 export interface ModelConfig {
   model: string;
   title: string;
@@ -76,6 +84,7 @@ export interface ModelConfig {
   filters: FilterConfig[];
   columns: ColumnConfig[];
   detailFields?: string[];
+  detailRelations?: DetailRelationConfig[];
   optionalFields?: string[];
   companyField?: string;
   notInstalledHint?: string;

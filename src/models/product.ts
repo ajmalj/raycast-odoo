@@ -16,6 +16,15 @@ export const PRODUCT_CONFIG: ModelConfig = {
     { key: "services", title: "Services", domain: [["type", "=", "service"]] },
   ],
   columns: [{ field: "type", label: "Type", format: "state" }],
+  detailRelations: [
+    {
+      field: "product_template_attribute_value_ids",
+      model: "product.template.attribute.value",
+      fields: ["attribute_id", "name", "display_name"],
+      labelField: "attribute_id",
+      valueField: "name",
+    },
+  ],
   optionalFields: ["qty_available", "virtual_available"],
   companyField: "company_id",
   notInstalledHint: "Is the Inventory or Sales app installed and accessible to this user?",
