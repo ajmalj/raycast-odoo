@@ -25,7 +25,7 @@ export const PRODUCT_CONFIG: ModelConfig = {
       valueField: "name",
     },
   ],
-  optionalFields: ["qty_available", "virtual_available"],
+  optionalFields: ["qty_available", "virtual_available", "product_template_attribute_value_ids"],
   companyField: "company_id",
   notInstalledHint: "Is the Inventory or Sales app installed and accessible to this user?",
   searchPlaceholder: "Search by product name, internal reference or barcode...",
