@@ -18,5 +18,6 @@ export const CONTACT_CONFIG: ModelConfig = {
     { key: "vendors", title: "Vendors", domain: [["supplier_rank", ">", 0]] },
   ],
   columns: [{ field: "city", label: "City" }],
+  detailFields: ["name", "email", "phone", "parent_id", "country_id", "city", "vat", "ref"],
   searchPlaceholder: "Search by name, email, phone or VAT...",
 };
